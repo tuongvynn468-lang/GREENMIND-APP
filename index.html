@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenMind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Nunito', 'sans-serif'],
+              display: ['Quicksand', 'sans-serif'], // Rounded friendly font
+            },
+            colors: {
+              greenmind: {
+                primary: '#4CAF50', // Vibrant Green
+                secondary: '#E8F5E9', // Light Green
+                accent: '#FFCA28', // Sunflower Yellow
+                warn: '#EF5350', // Soft Red
+                bg: '#F8F9FA', // Off-white Background (Updated)
+                surface: '#FFFFFF',
+              }
+            },
+            boxShadow: {
+              'soft': '0 15px 30px -5px rgba(0,0,0,0.06)', // Diffused shadow
+              'glow': '0 0 20px rgba(76, 175, 80, 0.4)',
+              'card': '0 10px 25px -5px rgba(0, 0, 0, 0.05)',
+            },
+            borderRadius: {
+              'xl': '1rem',
+              '2xl': '1.5rem', // ~24px
+              '3xl': '2rem',   // ~32px
+              '4xl': '2.5rem',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-out',
+              'slide-up': 'slideUp 0.4s ease-out',
+              'bounce-slow': 'bounce 3s infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        /* Background handled by React App component for responsiveness */
+      }
+      /* Hide scrollbar for clean horizontal scrolling */
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      /* Custom Toast Snackbar */
+      .add-to-cart-toast {
+        position: fixed;
+        bottom: 90px; /* Safe area above bottom nav */
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 12px 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a1a;
+        z-index: 9999;
+        animation: fadeInOut 2.5s ease forwards;
+        min-width: max-content;
+        max-width: 90vw;
+        white-space: nowrap;
+      }
+
+      @keyframes fadeInOut {
+        0% { opacity: 0; transform: translate(-50%, 20px); }
+        10% { opacity: 1; transform: translate(-50%, 0); }
+        90% { opacity: 1; transform: translate(-50%, 0); }
+        100% { opacity: 0; transform: translate(-50%, 20px); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

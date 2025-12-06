@@ -1,0 +1,7 @@
+{
+  "name": "Copy of Greenmind version 6",
+  "description": "A parent-centred recycling app to earn Green Points for kids. Features mock authentication and an eco-friendly dashboard.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
